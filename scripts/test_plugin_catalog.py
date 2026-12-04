@@ -582,6 +582,31 @@ documentation = "https://python.org/"
         result = catalog.project_manifest(data, REPOSITORY, "v1.0.0")
         self.assertEqual(result["contributions"]["mcp"], ["server", "another"])
 
+    def test_manifest_projects_metadata_with_runtime_declarations(self):
+        data = Source().data + b'''
+[[dependencies]]
+id = "vendor"
+applications = [{bundle_identifier = "com.example.vendor", executable = "Contents/MacOS/vendor"}]
+instructions = "Install the vendor application."
+'''
+        runtime = b'''
+[[permissions]]
+id = "project"
+access = "write"
+purpose = "Edit files in the selected project."
+
+[sandbox]
+network = "none"
+purpose = "Run locally."
+'''
+        result = catalog.project_manifest(data + runtime, REPOSITORY, "v1.0.0")
+        self.assertEqual(result, catalog.project_manifest(data, REPOSITORY, "v1.0.0"))
+        self.assertEqual(result["dependencies"][0]["applications"], [
+            {"bundle_identifier": "com.example.vendor", "executable": "Contents/MacOS/vendor"},
+        ])
+        with self.assertRaisesRegex(catalog.CatalogError, "Invalid object fields"):
+            catalog.project_manifest(b"unknown = true\n" + data + runtime, REPOSITORY, "v1.0.0")
+
     def test_archive_never_extracts_and_rejects_traversal_or_manifest_link(self):
         data = Source().data
         self.assertEqual(catalog.archive_manifest(io.BytesIO(package(data)), "example.zip"), data)

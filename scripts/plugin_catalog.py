@@ -268,7 +268,8 @@ def project_manifest(data, repository, tag):
     require("plugin_api" in manifest, "Missing plugin_api")
     plugin_api = validate_plugin_api(manifest["plugin_api"])
     object_keys(manifest, ("id", "name", "version", "plugin_api"),
-                ("description", "repository", "compatibility", "dependencies", "mcp", "cli", "skills"))
+                ("description", "repository", "compatibility", "dependencies", "mcp", "cli", "skills",
+                 "permissions", "sandbox"))
     matching(manifest["id"], IDENTIFIER)
     text(manifest["name"], 4096)
     version(manifest["version"])
