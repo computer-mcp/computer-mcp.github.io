@@ -1,11 +1,343 @@
 {
-  "generated_at": "2026-10-21T07:35:22Z",
-  "generation": 1,
+  "generated_at": "2026-12-04T11:42:41Z",
+  "generation": 2,
   "publisher": {
     "id": 315005910,
     "login": "computer-mcp"
   },
-  "releases": [],
-  "revision": "dcde5e2259f52e30756e09415d130474c0a7f026853c5b27700cd84568bbef15",
+  "releases": [
+    {
+      "assets": [
+        {
+          "compatibility": {
+            "architectures": [
+              "arm64"
+            ],
+            "platforms": [
+              "macos"
+            ]
+          },
+          "id": 831090397,
+          "name": "codex-plugin-macos-arm64.zip",
+          "sha256": "c4ac2a75042e58472d90c2498954d029d0fe9e531d0b1cb0d378af13f94bcebc",
+          "size": 14108882,
+          "url": "https://github.com/computer-mcp/plugin-codex/releases/download/v0.1.0/codex-plugin-macos-arm64.zip"
+        }
+      ],
+      "commit": "a88124c41097ef3f106ae8bb529ff0194be1bac4",
+      "compatibility": {
+        "architectures": [
+          "arm64",
+          "x86_64"
+        ],
+        "maximum_host": null,
+        "minimum_host": "0.1.0",
+        "platforms": [
+          "macos"
+        ],
+        "plugin_api": 1
+      },
+      "contributions": {
+        "cli": [],
+        "mcp": [
+          "app-server"
+        ],
+        "skills": []
+      },
+      "dependencies": [],
+      "manifest_blob_sha": "102954819bfdcbba1a9dce2228ff2e374cba78d0",
+      "manifest_sha256": "59f8dae4e2edc78dd96292f71ef59bc5c6362af77821bbc894030d497cf32ebb",
+      "name": "Codex",
+      "plugin_id": "codex",
+      "prerelease": false,
+      "published_at": "2026-12-04T07:55:27Z",
+      "release_id": 468841990,
+      "repository": "computer-mcp/plugin-codex",
+      "repository_id": 1368122608,
+      "summary": "Codex execution and protocol inspection through standard MCP.",
+      "tag": "v0.1.0",
+      "version": "0.1.0",
+      "withdrawal_reason": null,
+      "withdrawn": false
+    },
+    {
+      "assets": [
+        {
+          "compatibility": {
+            "architectures": [],
+            "platforms": [
+              "macos"
+            ]
+          },
+          "id": 831072394,
+          "name": "computer-use.zip",
+          "sha256": "5ceeda10745404b538dd477155df4b3d5f6cdde23200b732f30526d3c134d7fc",
+          "size": 404078,
+          "url": "https://github.com/computer-mcp/plugin-computer-use/releases/download/v0.1.0/computer-use.zip"
+        }
+      ],
+      "commit": "dfa9e5dd58997094587aa4cb3f98ca031cad495c",
+      "compatibility": {
+        "architectures": [],
+        "maximum_host": null,
+        "minimum_host": "0.1.0",
+        "platforms": [
+          "macos"
+        ],
+        "plugin_api": 1
+      },
+      "contributions": {
+        "cli": [],
+        "mcp": [
+          "native"
+        ],
+        "skills": [
+          "guidance"
+        ]
+      },
+      "dependencies": [
+        {
+          "applications": [
+            {
+              "bundle_identifier": "com.openai.sky.CUAService",
+              "executable": "Contents/SharedSupport/SkyComputerUseClient.app/Contents/MacOS/SkyComputerUseClient"
+            }
+          ],
+          "commands": [
+            "SkyComputerUseClient"
+          ],
+          "documentation": null,
+          "id": "computer-use-client",
+          "instructions": "Use the Computer Use client supplied by its vendor. Bind its actual executable in the host plugin settings if it is not on the host search path. Check vendor support, caller identity and system permissions before use."
+        }
+      ],
+      "manifest_blob_sha": "ba5034f53ad3c802a01e0616207ced5fcca535b5",
+      "manifest_sha256": "6bb4d369122817f790cd19acfdc085a1127a9ab1943af391bca34140c490f426",
+      "name": "Computer Use",
+      "plugin_id": "computer-use",
+      "prerelease": false,
+      "published_at": "2026-12-04T07:49:59Z",
+      "release_id": 468837261,
+      "repository": "computer-mcp/plugin-computer-use",
+      "repository_id": 1368122624,
+      "summary": "Native Computer Use MCP registration and observe–act–verify guidance.",
+      "tag": "v0.1.0",
+      "version": "0.1.0",
+      "withdrawal_reason": null,
+      "withdrawn": false
+    },
+    {
+      "assets": [
+        {
+          "compatibility": {
+            "architectures": [],
+            "platforms": [
+              "macos"
+            ]
+          },
+          "id": 831159611,
+          "name": "swift-format.zip",
+          "sha256": "1b7fef0c43d20cdc2d0ecf628e793db19519b7e1410519413638ea3a529295cb",
+          "size": 433082,
+          "url": "https://github.com/computer-mcp/plugin-swift-format/releases/download/v0.1.0/swift-format.zip"
+        }
+      ],
+      "commit": "546fc67e0b8b9898d3c9dd15af9eb3ee23122d87",
+      "compatibility": {
+        "architectures": [],
+        "maximum_host": null,
+        "minimum_host": "0.1.0",
+        "platforms": [
+          "macos"
+        ],
+        "plugin_api": 1
+      },
+      "contributions": {
+        "cli": [
+          "format"
+        ],
+        "mcp": [],
+        "skills": []
+      },
+      "dependencies": [
+        {
+          "applications": [],
+          "commands": [
+            "swift-format"
+          ],
+          "documentation": "https://github.com/swiftlang/swift-format",
+          "id": "formatter",
+          "instructions": "Use the swift-format supplied with Swift 6.3.1 and bind that actual executable in host plugin settings. Each authorized call checks its version and native interface against the verified baseline. A mismatch requires a compatible binding or a reviewed plugin update. This package does not install Swift or change PATH."
+        }
+      ],
+      "manifest_blob_sha": "96b33fbf44fc9d1d1175017aa7fcc81b1a689017",
+      "manifest_sha256": "ef8bcc8a2d2bf5889d3a81fd6c700b3ba4ad8d2f9adabc80b8d6b2281db52daa",
+      "name": "Swift Format",
+      "plugin_id": "swift-format",
+      "prerelease": false,
+      "published_at": "2026-12-04T08:14:11Z",
+      "release_id": 468841585,
+      "repository": "computer-mcp/plugin-swift-format",
+      "repository_id": 1368122634,
+      "summary": "Swift source formatting and linting through a verified native command-tree export.",
+      "tag": "v0.1.0",
+      "version": "0.1.0",
+      "withdrawal_reason": null,
+      "withdrawn": false
+    },
+    {
+      "assets": [
+        {
+          "compatibility": {
+            "architectures": [
+              "arm64"
+            ],
+            "platforms": [
+              "macos"
+            ]
+          },
+          "id": 831152680,
+          "name": "cursor.zip",
+          "sha256": "1dc736031a29ff5ba481040d1d6c2856e8c74f7759eb985eaad6313bcf261b2d",
+          "size": 412859,
+          "url": "https://github.com/computer-mcp/plugin-cursor/releases/download/v0.1.0/cursor.zip"
+        }
+      ],
+      "commit": "ff0c8a3bbeb5122cde5a54e30b2ce93b5801efa7",
+      "compatibility": {
+        "architectures": [
+          "arm64"
+        ],
+        "maximum_host": null,
+        "minimum_host": "0.1.0",
+        "platforms": [
+          "macos"
+        ],
+        "plugin_api": 1
+      },
+      "contributions": {
+        "cli": [
+          "agent"
+        ],
+        "mcp": [
+          "acp"
+        ],
+        "skills": [
+          "cursor-agent"
+        ]
+      },
+      "dependencies": [
+        {
+          "applications": [],
+          "commands": [
+            "agent"
+          ],
+          "documentation": "https://cursor.com/docs/cli/reference/authentication",
+          "id": "cursor-agent",
+          "instructions": "Install Cursor Agent separately and sign in on your computer using Cursor."
+        },
+        {
+          "applications": [],
+          "commands": [
+            "python3"
+          ],
+          "documentation": "https://www.python.org/downloads/",
+          "id": "python-runtime",
+          "instructions": "Provide Python 3.13 or newer on the Computer MCP launch PATH. The plugin does not install Python."
+        }
+      ],
+      "manifest_blob_sha": "7cc5d65cef3ce2c8ab61bf012bc5cd965c219892",
+      "manifest_sha256": "0f865123d2bb5202256ebe81a0cb406e95f16fcdbf9517f9c5f8af6dc0f886aa",
+      "name": "Cursor",
+      "plugin_id": "cursor",
+      "prerelease": false,
+      "published_at": "2026-12-04T08:12:11Z",
+      "release_id": 468840777,
+      "repository": "computer-mcp/plugin-cursor",
+      "repository_id": 1384745559,
+      "summary": "Cursor Agent CLI automation plus an ACP-to-MCP adapter.",
+      "tag": "v0.1.0",
+      "version": "0.1.0",
+      "withdrawal_reason": null,
+      "withdrawn": false
+    },
+    {
+      "assets": [
+        {
+          "compatibility": {
+            "architectures": [
+              "arm64"
+            ],
+            "platforms": [
+              "macos"
+            ]
+          },
+          "id": 831138885,
+          "name": "claude.zip",
+          "sha256": "232751541b74ba43bbd1dcdaaab425b2d12e927ba9ddc8c2491e95ce9c590901",
+          "size": 519614,
+          "url": "https://github.com/computer-mcp/plugin-claude/releases/download/v0.1.0/claude.zip"
+        }
+      ],
+      "commit": "c55bdfb28f9e40f9cebfdf73bee50da335aa8f8f",
+      "compatibility": {
+        "architectures": [
+          "arm64"
+        ],
+        "maximum_host": null,
+        "minimum_host": "0.1.0",
+        "platforms": [
+          "macos"
+        ],
+        "plugin_api": 1
+      },
+      "contributions": {
+        "cli": [
+          "claude"
+        ],
+        "mcp": [
+          "stream"
+        ],
+        "skills": [
+          "claude-code"
+        ]
+      },
+      "dependencies": [
+        {
+          "applications": [],
+          "commands": [
+            "claude"
+          ],
+          "documentation": "https://code.claude.com/docs/en/cli-reference",
+          "id": "claude-code",
+          "instructions": "Install Claude Code 2.1.59 and bind its executable."
+        },
+        {
+          "applications": [],
+          "commands": [
+            "python3"
+          ],
+          "documentation": "https://www.python.org/downloads/",
+          "id": "python-runtime",
+          "instructions": "Provide Python 3.13 or newer on the Computer MCP launch PATH. The plugin does not install Python."
+        }
+      ],
+      "manifest_blob_sha": "de385a76ee9240f272b0ae136ad0b6b796da2f13",
+      "manifest_sha256": "3ca8721626e511191c9a07bd5fd199612663518eb698677d2a959ab4a56f93ef",
+      "name": "Claude Code",
+      "plugin_id": "claude",
+      "prerelease": false,
+      "published_at": "2026-12-04T08:07:57Z",
+      "release_id": 468840349,
+      "repository": "computer-mcp/plugin-claude",
+      "repository_id": 1384746086,
+      "summary": "Claude Code headless CLI automation plus a streaming CLI-to-MCP adapter.",
+      "tag": "v0.1.0",
+      "version": "0.1.0",
+      "withdrawal_reason": null,
+      "withdrawn": false
+    }
+  ],
+  "revision": "b3167c4efb97f69fc0ed4844eaf8924039d0c531499df7ecf3354e25ddb74024",
   "schema_version": 3
 }
