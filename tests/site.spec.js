@@ -178,7 +178,11 @@ for (const path of ["/", "/guide/"]) {
           ),
         ).toHaveCount(0);
       } else {
-        await expect(page.locator(`a[href="${release.release_url}"]`).first()).toBeVisible();
+        const releaseLink = page.locator(path === "/" ? ".hero" : "#install").getByRole("link", {
+          name: path === "/" ? "下载 Mac 版" : "最新版本",
+        });
+        await expect(releaseLink).toBeVisible();
+        await expect(releaseLink).toHaveAttribute("href", release.release_url);
       }
     });
   });
