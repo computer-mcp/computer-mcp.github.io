@@ -4,8 +4,8 @@
   "description": "Wherever you chat, your computer is there.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#FBFAF6",
-  "theme_color": "#FBFAF6",
+  "background_color": "#FBF8F1",
+  "theme_color": "#FBF8F1",
   "icons": [
     {
       "src": "/brand/icon.svg",

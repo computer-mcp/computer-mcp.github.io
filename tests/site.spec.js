@@ -37,16 +37,15 @@ test("presents the product and its primary actions in both languages", async ({ 
   await expect(hero.getByRole("link", { name: "Setup guide" })).toHaveAttribute("href", "/guide/");
 });
 
-test("shows six capability examples with their plugins", async ({ page }) => {
+test("shows the plugins with their repositories", async ({ page }) => {
   await page.goto("/");
-  const capabilities = page.locator("#capabilities .capability");
-  await expect(capabilities).toHaveCount(6);
-  for (const name of ["swift-format", "computer-use", "codex", "claude", "cursor"]) {
+  await expect(page.locator("#plugins .plugin")).toHaveCount(6);
+  for (const name of ["claude", "codex", "cursor", "trae", "computer-use", "swift-format"]) {
     await expect(
-      page.locator(`#capabilities a[href="https://github.com/computer-mcp/plugin-${name}"]`),
+      page.locator(`#plugins a[href="https://github.com/computer-mcp/plugin-${name}"]`),
     ).toBeVisible();
   }
-  await expect(page.locator("#capabilities")).toContainText("Codex 高级编排仍是实验能力");
+  await expect(page.locator("#plugins")).toContainText("Codex 高级编排仍是实验能力");
 });
 
 test("keeps the chosen language across pages", async ({ page }) => {
@@ -71,12 +70,14 @@ test("keeps the chosen language across pages", async ({ page }) => {
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(
     "Wherever you chat, your computer is there.",
   );
+  await page.locator(".hero").getByRole("link", { name: "Setup guide" }).click();
+  await expect(page.locator("html")).toHaveAttribute("lang", "en");
 });
 
 test("ships complete metadata and the GitHub Pages root contract", async ({ page, request }) => {
   await page.goto("/");
 
-  await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", /CLI/);
+  await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", /worktree/);
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
     "href",
     "https://computer-mcp.github.io/",
@@ -103,50 +104,36 @@ test("ships complete metadata and the GitHub Pages root contract", async ({ page
   expect(existsSync("public/CNAME"), "A custom-domain CNAME must not be present.").toBe(false);
 });
 
-test("separates host permissions from native Codex authority", async ({ page }) => {
+test("explains permissions, the execution mode and their boundaries", async ({ page }) => {
   await page.goto("/");
   const permissions = page.locator("#permissions");
-  await expect(permissions.getByRole("heading", { name: "观察" })).toBeVisible();
-  await expect(permissions).toContainText("授权默认仅本次会话");
-  await expect(permissions).toContainText("工作区不是沙箱");
+  const sandbox = page.locator("#sandbox");
+  await expect(permissions).toContainText("仅这一次");
+  await expect(permissions).toContainText("Host 会按新设置检查后续工具调用");
+  await expect(sandbox.locator(".boundary")).toContainText("读不到");
+  await expect(sandbox.getByRole("heading", { name: "完全访问", exact: true })).toBeVisible();
+  await expect(sandbox).toContainText("不包括完全磁盘访问");
   await page.getByRole("button", { name: "Switch to English" }).click();
-  await expect(permissions.getByRole("heading", { name: "Observe" })).toBeVisible();
-  await expect(permissions).toContainText("Observe permits inspection without system changes");
-  await expect(permissions).toContainText("never permits arbitrary execution");
-  await expect(permissions).toContainText("Approval defaults to This Session");
-  await expect(permissions).toContainText("Always Allow this Client is a separate choice");
-  await expect(permissions).toContainText("Changes apply to new requests immediately");
-  await expect(permissions).toContainText("a workspace is not a sandbox");
+  await expect(permissions).toContainText("Only This Time");
+  await expect(permissions).toContainText("checks new tool calls against the updated permissions");
   await expect(permissions).toContainText(
-    "macOS privacy permissions require their own authorization",
+    "Full access programs can read files your macOS account can read",
   );
+  await expect(sandbox.getByRole("heading", { name: "Full access", exact: true })).toBeVisible();
+  await expect(sandbox).toContainText("it does not include Full Disk Access");
+  await expect(sandbox).toContainText("the host's egress proxy");
+  for (const level of ["None", "Trusted", "Full", "Custom"]) {
+    await expect(sandbox.locator(".segmented li", { hasText: level })).toHaveCount(1);
+  }
+  await page.getByText("What does the sandbox confine?", { exact: true }).click();
+  await expect(page.getByText(/outside any sandbox/)).toBeVisible();
   await page.getByText("Does it change my Codex settings?", { exact: true }).click();
   const codex = page.locator(".codex-contract");
-  await expect(codex).toContainText("App Server and Exec lifecycles through swift-codex");
+  await expect(codex).toContainText("The plugin runs Codex through swift-codex");
   await expect(codex).toContainText(
-    "Codex owns its configuration, provider, MCP, Skills, hooks and authentication",
+    "Codex keeps its own configuration, provider, MCP, Skills, hooks, authentication and approvals",
   );
-  await expect(codex).toContainText(
-    "Omitted execution settings inherit Codex configuration, including native Full Access",
-  );
-  await expect(codex).toContainText("cannot approve host tickets");
-});
-
-test("states execution, integration and cancellation boundaries", async ({ page }) => {
-  await page.goto("/");
-  await page.getByRole("button", { name: "Switch to English" }).click();
-  await page.getByText("What are the execution boundaries?", { exact: true }).click();
-  const limits = page.locator(".limitations");
-  await expect(limits).toContainText("A working directory or worktree is not an OS sandbox");
-  await expect(limits).toContainText(
-    "Host Full Access and native Codex Full Access carry the executing user's permissions",
-  );
-  await expect(limits).toContainText(
-    "A cancellation request is not proof of completion or cleanup",
-  );
-  await expect(limits).toContainText("Unknown write results are not automatically replayed");
-  await page.getByText("Can it operate desktop apps?", { exact: true }).click();
-  await expect(page.getByText(/Availability depends on the operation, macOS/)).toBeVisible();
+  await expect(codex).toContainText("run in their own worktrees within the plugin's permissions");
 });
 
 test("dates and sources the product comparison", async ({ page }) => {
@@ -233,12 +220,12 @@ test("supports keyboard navigation and command copy", async ({ context, page, br
   await expect(page.getByRole("link", { name: "跳到正文" })).toBeFocused();
   await page.getByRole("button", { name: "Switch to English" }).click();
 
-  const copy = page.getByRole("button", { name: /workspace.list/ });
+  const copy = page.getByRole("button", { name: /project.list/ });
   await copy.scrollIntoViewIfNeeded();
   await copy.click();
   await expect(copy).toHaveText("Copied");
   await expect(page.getByRole("status")).toHaveText("Copied");
-  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe("workspace.list");
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe("project.list");
 });
 
 test("selects the command when clipboard access is unavailable", async ({ page }) => {
@@ -254,7 +241,7 @@ test("selects the command when clipboard access is unavailable", async ({ page }
   });
   await page.goto("/");
 
-  const copy = page.getByRole("button", { name: /workspace.list/ });
+  const copy = page.getByRole("button", { name: /project.list/ });
   await copy.click();
 
   await expect(copy).toHaveText("已选中文本");
@@ -262,7 +249,7 @@ test("selects the command when clipboard access is unavailable", async ({ page }
   await expect(copy).toBeFocused();
   await expect
     .poll(() => page.evaluate(() => window.getSelection()?.toString()))
-    .toBe("workspace.list");
+    .toBe("project.list");
 });
 
 test("mobile menu opens, closes with Escape, and does not overflow", async ({ page }, testInfo) => {

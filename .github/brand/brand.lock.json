@@ -1,22 +1,23 @@
 {
   "schema_version": 2,
   "authority": "https://github.com/computer-mcp/.github",
-  "revision": "2d9913a442afcb22faca90f5272d3988eb961be6e858b71c5067303cf7c627d6",
+  "revision": "5111a354ce001221b4769cac8d947eea6e3d7814fc2a18b979415d2fbc6e936e",
   "consumer": "computer-mcp.github.io",
   "files": {
-    "public/brand/icon.svg": "28250027a8aeafb3ec79defabd89d2279c4329fd2fd64cfc923b8803a78416f9",
-    "public/brand/favicon.svg": "a60dff8e1adb06eb431d09b113b12f5e47b75a5f759fcbcc91083ddf1305d292",
-    "public/brand/favicon-32.png": "50ca36c37a8b480d4081fd4bcb7b9fdc1be10272ca8e51f554adcf343999900f",
-    "public/brand/apple-touch-icon.png": "198e9dfabecc73bfcc2608cb0ff963694e0811bbfa23337cadcfd7a4da38e0af",
-    "public/brand/social-en.png": "574a4ddb9e0787880af0db87a611e81f101280cf0588176ffcdbf15d303e4c69",
-    "public/brand/social-zh-CN.png": "7f5b90e73ec27078796db3e20b339d850cb0afb24bdb17d738d26ce185ccc744",
-    "public/brand/icons/plugin-codex.svg": "c482350f0ebd76536cd54da6ebb3e4a86cb2529319bb6492dbe0352ac5b63569",
-    "public/brand/icons/plugin-computer-use.svg": "1d848bfa746345d91cf4b5eb9c72b8867b9b8b7c6ce87b3289b85aac7bf42448",
-    "public/brand/icons/plugin-claude.svg": "a3b8c20af24a0043ff6e4739e3915b523684347a693121e435a1c7501767e7e1",
-    "public/brand/icons/plugin-cursor.svg": "f19e591ff6ba15a4f7d38b080daf4b2773f1c947310ba723e78c9a00c57889d4",
-    "public/brand/icons/plugin-swift-format.svg": "13c00eb123261f16af3af6af58dc6e4c1e94575c4a48440127eee38ded5b5e17",
-    "public/brand/icons/plugin-trae.svg": "2ad5ea06b14a2347536bdb466afdc82b8ac0d24383e80b789c0205212216bf07",
-    "public/brand/icons/apple-cli.svg": "e98242d30635e488f7ecda934f1738901aea3b8355dde81a72536081c224fbcd"
+    "public/brand/icon.svg": "67d61a4dd2abed510df22cb3165427bca3f00ece110ec889ef7136a951d1bb94",
+    "public/brand/favicon.svg": "67d61a4dd2abed510df22cb3165427bca3f00ece110ec889ef7136a951d1bb94",
+    "public/brand/favicon-32.png": "8897fa0aac13eb5719376881018579175d3536f0c6e6a21f617049cf8e435156",
+    "public/brand/apple-touch-icon.png": "a03354d9ef09076806c88e46acef5ecee3739e0e20137ff8741c57df68cd6c92",
+    "public/brand/computer.svg": "2f1ea0b38326fbd957f000ba834947fc89af17136dd0ecd82d64e0d6c208cb50",
+    "public/brand/social-en.png": "ce522f0113e87d6c453b05cebd6d71ddaa8477b3380a03f40c7e9fd72726f12b",
+    "public/brand/social-zh-CN.png": "9a66ef45c7077dafb8bc4d348a7107534b1c5e7cacad91ab98fcc83e660937f8",
+    "public/brand/icons/plugin-codex.svg": "3dad79ae64db570ebc68a27edb54da16e4810c9c8239eb1ec334f46671f80d91",
+    "public/brand/icons/plugin-computer-use.svg": "f12762274e9a246cd8e0961480ab3a942516306715393313d6d22c77374c0b3d",
+    "public/brand/icons/plugin-claude.svg": "d2e451cb368fbe69066c6c9afd377a50b37420807029011eeb52f9d45767377d",
+    "public/brand/icons/plugin-cursor.svg": "bfd9a052e702eb110e68b3cac73c6604dbe1e6727d3aafe3462666ea75d2dea1",
+    "public/brand/icons/plugin-swift-format.svg": "a8f315bc88ece6cfffd5baa4cba8c1b21f78ec6f0b6a7ee0093b2f8fc01332c3",
+    "public/brand/icons/plugin-trae.svg": "ae120f5536be39dd528775575898da8717f7f3d08cd2a21fb9163ac6c90dea5e",
+    "public/brand/icons/apple-cli.svg": "0e9cfd1e5abf33ca3a50a7a64e5a3cf7382505ff2cac23d7743f0a4a70a3a559"
   },
   "entries": {
     "index.html": [
