@@ -70,6 +70,8 @@ test("keeps the chosen language across pages", async ({ page }) => {
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(
     "Wherever you chat, your computer is there.",
   );
+  await page.locator(".hero").getByRole("link", { name: "Setup guide" }).click();
+  await expect(page.locator("html")).toHaveAttribute("lang", "en");
 });
 
 test("ships complete metadata and the GitHub Pages root contract", async ({ page, request }) => {
@@ -107,15 +109,16 @@ test("explains permissions, the execution mode and their boundaries", async ({ p
   const permissions = page.locator("#permissions");
   const sandbox = page.locator("#sandbox");
   await expect(permissions).toContainText("仅这一次");
-  await expect(permissions).toContainText("你拒绝过的，它不会再问");
+  await expect(permissions).toContainText("Host 会按新设置检查后续工具调用");
   await expect(sandbox.locator(".boundary")).toContainText("读不到");
   await expect(sandbox.getByRole("heading", { name: "完全访问", exact: true })).toBeVisible();
   await expect(sandbox).toContainText("不包括完全磁盘访问");
   await page.getByRole("button", { name: "Switch to English" }).click();
   await expect(permissions).toContainText("Only This Time");
-  await expect(permissions).toContainText("A denied one is never asked again");
-  await expect(permissions).toContainText("ends the executions that relied on it");
-  await expect(permissions).toContainText("The host's own data and credentials are never readable");
+  await expect(permissions).toContainText("checks new tool calls against the updated permissions");
+  await expect(permissions).toContainText(
+    "Full access programs can read files your macOS account can read",
+  );
   await expect(sandbox.getByRole("heading", { name: "Full access", exact: true })).toBeVisible();
   await expect(sandbox).toContainText("it does not include Full Disk Access");
   await expect(sandbox).toContainText("the host's egress proxy");

@@ -55,6 +55,11 @@ const updateCopyLabels = () => {
 
 const setLanguage = (next) => {
   language = next;
+  try {
+    window.localStorage.setItem(storageKey, language);
+  } catch {
+    // The choice still applies to this page when storage is unavailable.
+  }
   const english = language === "en";
   document.documentElement.lang = english ? "en" : "zh-CN";
   translations.forEach((apply) => apply(english));
@@ -80,14 +85,8 @@ const storedLanguage = () => {
 
 languageToggle?.addEventListener("click", () => {
   setLanguage(language === "zh" ? "en" : "zh");
-  try {
-    window.localStorage.setItem(storageKey, language);
-  } catch {
-    // The choice still applies to this page when storage is unavailable.
-  }
 });
-if (storedLanguage() === "en") setLanguage("en");
-updateCopyLabels();
+setLanguage(storedLanguage());
 
 const selectCommandText = (control) => {
   const command = control.parentElement?.querySelector("code");

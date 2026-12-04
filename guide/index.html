@@ -10,8 +10,8 @@
       data-en-content="From install to your first tool call: connect a local MCP client, ChatGPT or Cloudflare, and set up projects, permissions and plugins."
     />
     <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" content="#FBFAF6" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#121418" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#FBF8F1" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#121019" media="(prefers-color-scheme: dark)" />
     <meta name="robots" content="index,follow" />
     <link rel="canonical" href="https://computer-mcp.github.io/guide/" />
     <link rel="icon" href="/brand/favicon.svg" type="image/svg+xml" />
@@ -146,10 +146,11 @@
         <ol class="doc-steps">
           <li data-en="Start the Gateway on Home.">在 Home 启动 Gateway。</li>
           <li
-            data-en="Under Connect a local MCP client, choose Connect next to Codex, Claude Code or Claude Desktop. Review the settings and confirm. Other MCP clients shows the command for manual setup."
+            data-en="Under Connect a local MCP client, choose Connect next to Codex, Claude Code or Claude Desktop. Review the settings and confirm. For Claude Desktop, quit the app before confirming. Other MCP clients shows the command for manual setup."
           >
             在「连接本地 MCP 客户端」中，选择 Codex、Claude Code 或 Claude Desktop
-            旁的「连接」，核对设置并确认。其他客户端可以从「其他 MCP 客户端」复制命令。
+            旁的「连接」，核对设置并确认。连接 Claude Desktop
+            时，先退出它再确认。其他客户端可以从「其他 MCP 客户端」复制命令。
           </li>
           <li data-en="Start a new Codex or Claude Code session, or reopen Claude Desktop.">
             新开一个 Codex 或 Claude Code 会话，或重新打开 Claude Desktop。
@@ -226,6 +227,12 @@
             方式带上这个令牌。
           </li>
         </ol>
+        <p
+          data-en="For a client that supports OAuth, enable Allow sign-in with OAuth in this connection’s settings and approve the pairing request on your Mac."
+        >
+          如果客户端支持 OAuth，可以在该连接的设置中打开「允许通过 OAuth 登录」，再到 Mac
+          上批准配对请求。
+        </p>
         <a
           class="text-link"
           href="https://github.com/computer-mcp/computer-mcp/blob/master/Documentation/Reference/zh-CN/Cloudflare.md"

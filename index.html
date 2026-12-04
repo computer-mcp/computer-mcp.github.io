@@ -382,18 +382,19 @@
               的系统设置一样，随时收回。
             </p>
             <ul class="facts">
-              <li
-                data-en="When it needs something new, it asks. A denied one is never asked again."
-              >
-                缺权限时它会来问；你拒绝过的，它不会再问。
+              <li data-en="A new permission request appears here. Choose whether to allow it.">
+                客户端需要新权限时，你可以在这里查看请求并决定是否允许。
               </li>
               <li
-                data-en="Taking a permission back works at once and ends the executions that relied on it."
+                data-en="After you revoke access, the Host checks new tool calls against the updated permissions."
               >
-                收回立刻生效，靠这项权限跑着的任务会停下。
+                收回权限后，Host 会按新设置检查后续工具调用。
               </li>
-              <li data-en="The host's own data and credentials are never readable.">
-                Computer MCP 自己的数据和凭据，谁都读不到。
+              <li
+                data-en="Full access programs can read files your macOS account can read. The App stores tunnel credentials in Keychain."
+              >
+                「完全访问」下运行的程序可以读取你的 macOS 账户有权读取的文件。App
+                的隧道凭据由钥匙串保管。
               </li>
             </ul>
             <a
@@ -558,8 +559,10 @@
               </li>
               <li>
                 <p class="path-kind">Cloudflare Named Tunnel</p>
-                <p data-en="Other remote clients reach an OAuth-protected MCP endpoint.">
-                  其他远程客户端通过有 OAuth 保护的 MCP 地址连接。
+                <p
+                  data-en="Remote clients use a Computer MCP access token by default. You can enable OAuth pairing for each connection."
+                >
+                  远程客户端默认使用 Computer MCP 访问令牌。你也可以为单条连接开启 OAuth 配对。
                 </p>
               </li>
             </ul>
