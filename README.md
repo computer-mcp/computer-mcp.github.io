@@ -1,4 +1,7 @@
-![Computer MCP — Wherever you chat, your computer is there.](public/brand/social-en.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/assets/logo/logo-dark.png">
+  <img src=".github/assets/logo/logo-light.png" width="128" height="128" alt="Computer MCP">
+</picture>
 
 # Computer MCP product website
 
