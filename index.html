@@ -53,7 +53,7 @@
           <a href="#projects" data-en="Worktrees">Worktree</a>
           <a href="#sandbox" data-en="Sandbox">沙盒</a>
           <a href="#permissions" data-en="Permissions">权限</a>
-          <a href="#plugins" data-en="Plugins">插件</a>
+          <a href="#repositories" data-en="Repositories">代码仓库</a>
           <a href="#comparison" data-en="Compare">对比</a>
           <a href="/guide/" data-en="Setup guide">配置指南</a>
           <a href="https://github.com/computer-mcp/computer-mcp">GitHub</a>
@@ -271,14 +271,14 @@
                 </div>
               </li>
               <li>
-                <img src="/brand/icons/plugin-codex.svg" width="32" height="32" alt="Codex" />
+                <span class="tree-client">Codex</span>
                 <div>
                   <p class="tree-name">parser-refactor</p>
                   <p class="tree-meta" data-en="Running tests in the sandbox">正在沙盒里跑测试</p>
                 </div>
               </li>
               <li class="merging">
-                <img src="/brand/icons/plugin-cursor.svg" width="32" height="32" alt="Cursor" />
+                <span class="tree-client">Cursor</span>
                 <div>
                   <p class="tree-name">settings-rename</p>
                   <p class="tree-meta">git.merge → master</p>
@@ -448,85 +448,6 @@
             </div>
           </div>
         </div>
-      </section>
-
-      <section id="plugins" class="section shell" aria-labelledby="plugins-title">
-        <div class="section-heading">
-          <p class="eyebrow" data-en="Plugins">插件</p>
-          <h2 id="plugins-title" data-en="Bring Claude Code, Codex and Cursor along.">
-            把 Claude Code、Codex 和 Cursor 也叫来。
-          </h2>
-          <p
-            data-en="Like apps, plugins say up front which permissions and sandbox settings they need, and get them only when you turn them on. A client needs your permission to drive one, too."
-          >
-            插件像 App
-            一样，事先写明要哪些权限和沙盒设置，你启用时才给；客户端要用插件，也得先有你的许可。
-          </p>
-        </div>
-        <ul class="plugin-grid">
-          <li>
-            <a class="plugin" href="https://github.com/computer-mcp/plugin-claude">
-              <img src="/brand/icons/plugin-claude.svg" width="64" height="64" alt="" />
-              <h3>Claude Code</h3>
-              <p data-en="Ask Claude Code to fix the failing test on this branch.">
-                让 Claude Code 修好这个分支上失败的测试。
-              </p>
-            </a>
-          </li>
-          <li>
-            <a class="plugin" href="https://github.com/computer-mcp/plugin-codex">
-              <img src="/brand/icons/plugin-codex.svg" width="64" height="64" alt="" />
-              <h3>Codex</h3>
-              <p data-en="Hand the parser refactor to Codex and show me the diff.">
-                把解析器重构交给 Codex，再把 diff 给我看。
-              </p>
-            </a>
-          </li>
-          <li>
-            <a class="plugin" href="https://github.com/computer-mcp/plugin-cursor">
-              <img src="/brand/icons/plugin-cursor.svg" width="64" height="64" alt="" />
-              <h3>Cursor</h3>
-              <p data-en="Have Cursor's agent rename the settings screen everywhere.">
-                让 Cursor 的 Agent 把设置页在各处统一改名。
-              </p>
-            </a>
-          </li>
-
-          <li>
-            <a class="plugin" href="https://github.com/computer-mcp/plugin-trae">
-              <img src="/brand/icons/plugin-trae.svg" width="64" height="64" alt="" />
-              <h3>TRAE</h3>
-              <p data-en="Ask TRAE to explain the changes on this branch.">
-                让 TRAE 解释这个分支上的改动。
-              </p>
-            </a>
-          </li>
-          <li>
-            <a class="plugin" href="https://github.com/computer-mcp/plugin-computer-use">
-              <img src="/brand/icons/plugin-computer-use.svg" width="64" height="64" alt="" />
-              <h3>Computer Use</h3>
-              <p data-en="Export the open Keynote deck as a PDF.">
-                把打开的 Keynote 演示文稿导出成 PDF。
-              </p>
-            </a>
-          </li>
-          <li>
-            <a class="plugin" href="https://github.com/computer-mcp/plugin-swift-format">
-              <img src="/brand/icons/plugin-swift-format.svg" width="64" height="64" alt="" />
-              <h3>Swift Format</h3>
-              <p data-en="Format the package and fix the lint warnings.">
-                格式化这个包，修掉 lint 警告。
-              </p>
-            </a>
-          </li>
-        </ul>
-        <p
-          class="section-note"
-          data-en="Codex and Claude Code carry their own harness: a task you hand them runs in its own worktree, within the plugin's permissions. Advanced Codex orchestration is experimental. These are example requests, not recorded results."
-        >
-          Codex 和 Claude Code 自带 harness：交给它们的任务在自己的 worktree
-          里、按插件的权限运行。Codex 高级编排仍是实验能力。以上是任务示例，不是录制的执行结果。
-        </p>
       </section>
 
       <section id="connect" class="section shell" aria-labelledby="connect-title">
@@ -767,12 +688,25 @@
           <ol class="steps">
             <li>
               <h3 data-en="Install">安装</h3>
-              <p
-                data-en="Install with Homebrew, or download the notarized DMG from the latest release. macOS 14 or later is required."
-              >
-                用 Homebrew 安装，或从最新版本下载已公证的 DMG。需要 macOS 14 或更新。
-              </p>
-              <pre><code>brew install --cask computer-mcp/tap/computer-mcp</code><button type="button" data-copy="brew install --cask computer-mcp/tap/computer-mcp" data-en="Copy">复制</button></pre>
+              <template data-published>
+                <p
+                  data-en="Install with Homebrew, or download the notarized DMG from the latest release. macOS 14 or later is required."
+                >
+                  用 Homebrew 安装，或从最新版本下载已公证的 DMG。需要 macOS 14 或更新。
+                </p>
+                <pre><code>brew install --cask computer-mcp/tap/computer-mcp</code><button type="button" data-copy="brew install --cask computer-mcp/tap/computer-mcp" data-en="Copy">复制</button></pre>
+              </template>
+              <template data-unpublished>
+                <p data-en="Computer MCP is in pre-release development.">
+                  Computer MCP 正在进行发布前开发。
+                </p>
+                <a
+                  data-release-link
+                  href="https://github.com/computer-mcp/computer-mcp/releases"
+                  data-en="Releases"
+                  >发布版本</a
+                >
+              </template>
             </li>
             <li>
               <h3 data-en="Connect a client">连接客户端</h3>
@@ -852,11 +786,6 @@
               Computer Use 插件接入原生 CUA，原生辅助功能工具兜底；需要屏幕和桌面控制权限、macOS
               隐私授权以及厂商的调用者认证。
             </p>
-            <a
-              href="https://github.com/computer-mcp/plugin-computer-use"
-              data-en="Computer Use plugin"
-              >Computer Use 插件</a
-            >
           </details>
           <details>
             <summary data-en="How does it relate to Codex Remote?">
@@ -907,56 +836,10 @@
           </a>
           <p data-en="Wherever you chat, your computer is there.">聊天在哪，你的电脑就在哪。</p>
         </div>
-        <nav class="family" aria-labelledby="family-title">
-          <h2 id="family-title" data-en="Plugins and tools">插件与工具</h2>
+        <nav id="repositories" aria-labelledby="repositories-title">
+          <h2 id="repositories-title" data-en="Repositories">代码仓库</h2>
           <ul>
-            <li>
-              <a href="https://github.com/computer-mcp/plugin-claude"
-                ><img src="/brand/icons/plugin-claude.svg" width="24" height="24" alt="" />Claude
-                Code</a
-              >
-            </li>
-            <li>
-              <a href="https://github.com/computer-mcp/plugin-codex"
-                ><img src="/brand/icons/plugin-codex.svg" width="24" height="24" alt="" />Codex</a
-              >
-            </li>
-            <li>
-              <a href="https://github.com/computer-mcp/plugin-cursor"
-                ><img src="/brand/icons/plugin-cursor.svg" width="24" height="24" alt="" />Cursor</a
-              >
-            </li>
-            <li>
-              <a href="https://github.com/computer-mcp/plugin-trae"
-                ><img src="/brand/icons/plugin-trae.svg" width="24" height="24" alt="" />TRAE</a
-              >
-            </li>
-
-            <li>
-              <a href="https://github.com/computer-mcp/plugin-computer-use"
-                ><img
-                  src="/brand/icons/plugin-computer-use.svg"
-                  width="24"
-                  height="24"
-                  alt=""
-                />Computer Use</a
-              >
-            </li>
-            <li>
-              <a href="https://github.com/computer-mcp/plugin-swift-format"
-                ><img
-                  src="/brand/icons/plugin-swift-format.svg"
-                  width="24"
-                  height="24"
-                  alt=""
-                />Swift Format</a
-              >
-            </li>
-            <li>
-              <a href="https://github.com/computer-mcp/apple-cli"
-                ><img src="/brand/icons/apple-cli.svg" width="24" height="24" alt="" />Apple CLI</a
-              >
-            </li>
+            <!-- organization repositories -->
           </ul>
         </nav>
         <nav class="footer-links" aria-labelledby="links-title">

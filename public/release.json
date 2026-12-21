@@ -1,9 +1,9 @@
 {
-  "main_repository": "https://github.com/computer-mcp/computer-mcp",
-  "product": "Computer MCP",
-  "release_tag": "v0.2.0",
-  "release_url": "https://github.com/computer-mcp/computer-mcp/releases/tag/v0.2.0",
   "schema_version": 1,
-  "source_commit": "e6b1cfd3c76364069237fded8a3c334e832e049c",
-  "version": "0.2.0"
+  "product": "Computer MCP",
+  "main_repository": "https://github.com/computer-mcp/computer-mcp",
+  "version": null,
+  "source_commit": null,
+  "release_tag": null,
+  "release_url": null
 }

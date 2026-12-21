@@ -17,7 +17,8 @@ not use a custom domain.
 
 ## Local development
 
-Use Node.js 22 or newer and Python 3.11 or newer:
+Use Node.js 22 or newer, Python 3.11 or newer, and an authenticated GitHub CLI. Set `GH_TOKEN` or
+run `gh auth login` before starting the development server or building the site.
 
 ```sh
 npm ci
@@ -31,11 +32,11 @@ npm run test:install
 npm run check
 ```
 
-`npm run check` verifies the bundled fonts, the release record and the catalog policy, then checks
-formatting and HTML, builds the site, validates links and runs the browser tests.
+`npm run check` validates the release record, checks formatting and HTML, builds the site, validates
+links and runs the Python, Node.js and browser tests.
 
 The production build is written to `dist/`. GitHub Pages deploys only that artifact from the
-official repository's `master` branch after validation and catalog reconciliation.
+official repository's `master` branch after release reconciliation and validation.
 
 Link validation retries transient HTTP errors with bounded concurrency. When an official GitHub
 repository, file, directory, release or security-policy link returns a server error, it verifies the
@@ -47,14 +48,15 @@ validation.
 
 `public/release.json` binds the deployed site to the product's delivered commit and release tag.
 When no stable release has been published, its `version`, `source_commit`, `release_tag` and
-`release_url` are all `null`. The build renders a bilingual “No releases yet” message in place of
-download links, including when JavaScript is disabled. A delivered record links to its exact
-release. The private website package version describes this build project, not the product version.
-Pages reconciles the latest public stable product release hourly, on master pushes and on manual
-dispatch. The importer verifies the official repository, public release, tag commit and GitHub asset
-digest; it refuses version regressions and changed identities for an existing version. The
-automation App creates a signed proposal, required CI authorizes its automatic merge, and Pages
-deploys current canonical master. Import, merge or deployment failure preserves the published site.
+`release_url` are all `null`. The build renders bilingual pre-release messaging and links to the
+product’s GitHub Releases page, including when JavaScript is disabled. A delivered record links to
+its exact release. The private website package version describes this build project, not the product
+version. Pages reconciles the latest public stable product release hourly, on master pushes and on
+manual dispatch. The importer verifies the official repository, public release, tag commit and
+GitHub asset digest; it refuses version regressions and changed identities for an existing version.
+The Computer MCP Updater App creates a signed proposal when the record changes. Required CI
+authorizes its automatic merge, and Pages deploys current canonical master. Import, merge or
+deployment failure preserves the published site.
 
 Manual import is available through `npm run release:update -- latest` or an explicit `vX.Y.Z` tag.
 `npm run release:check` checks the local record without changing it.
@@ -64,20 +66,12 @@ delivery. A successful complete release listing establishes the unpublished stat
 not. A delivered record cannot revert to unpublished through synchronization. Tests read the record
 rather than maintain another product-version constant.
 
-The plugin catalog publisher generates a separate versioned snapshot of verified current official
-plugin releases: the latest stable and any newer prerelease for each repository. Host and plugin
-releases are paired; discovery does not offer historical compatibility fallback. Run
-`npm run catalog:update -- --use-gh-auth` to produce `public/plugins/index.json` using existing
-GitHub CLI authentication, or provide `GH_TOKEN`/`GITHUB_TOKEN` in the process environment. The
-publisher also works without authentication within GitHub's public API limits. It downloads and
-verifies release archives without running package code. `npm run catalog:check-policy` and
-`npm run catalog:test` run offline; `npm run catalog:check` validates a generated snapshot. An empty
-release list is a valid snapshot when the admitted repositories have no published plugins. Automatic
-publication requires a complete verified snapshot committed to `master`; a missing seed fails Pages
-publication before upload and preserves the deployed site. Runs reconcile hourly, on source pushes
-and on manual workflow dispatch, merge changed generations through an auto-merged pull request and
-deploy one complete artifact. See [the plugin catalog contract](docs/plugin-catalog.md) for
-provenance, withdrawals, resource bounds, atomic updates and installation trust.
+The build reads the
+[organization profile catalog](https://github.com/computer-mcp/.github/blob/master/profile/catalog.json)
+and renders repository links in catalog order. It includes listed repositories that GitHub currently
+reports as public, excluding the organization profile repository. CI and Pages read the same source
+with their read-only job tokens. A failed catalog request fails the build so Pages preserves the
+previous deployment.
 
 ## Content boundaries
 
