@@ -46,7 +46,7 @@
           <a href="/#projects" data-en="Worktrees">Worktree</a>
           <a href="/#sandbox" data-en="Sandbox">沙盒</a>
           <a href="/#permissions" data-en="Permissions">权限</a>
-          <a href="/#plugins" data-en="Plugins">插件</a>
+          <a href="/#repositories" data-en="Repositories">代码仓库</a>
           <a href="/#comparison" data-en="Compare">对比</a>
           <a href="/guide/" aria-current="page" data-en="Setup guide">配置指南</a>
           <a href="https://github.com/computer-mcp/computer-mcp">GitHub</a>
@@ -107,23 +107,32 @@
 
       <section id="install" aria-labelledby="install-title">
         <h2 id="install-title" data-en="Install">安装</h2>
-        <p
-          data-en="Computer MCP requires macOS 14 or later. Download the notarized Universal 2 DMG and SHA256SUMS from the latest release, then verify the checksum in the download folder:"
-        >
-          Computer MCP 需要 macOS 14 或更新。从最新版本下载已公证的 Universal 2 DMG 和
-          SHA256SUMS，在下载目录里校验：
-        </p>
-        <pre><span class="prompt" aria-hidden="true">$</span> <code>shasum -a 256 -c SHA256SUMS --ignore-missing</code><button type="button" data-copy="shasum -a 256 -c SHA256SUMS --ignore-missing" data-en="Copy">复制</button></pre>
-        <p
-          data-en="Drag Computer MCP to Applications and open it from Finder. macOS privacy grants belong to this signed App."
-        >
-          把 Computer MCP 拖入“应用程序”，从 Finder 打开。macOS 隐私授权属于这个签名 App。
-        </p>
-        <p
-          data-en="Optional: install the bundled command-line tool from Home. It creates ~/.local/bin/computer-mcp without sudo."
-        >
-          可选：在 Home 安装自带的命令行工具，它会创建 ~/.local/bin/computer-mcp，不需要 sudo。
-        </p>
+        <template data-unpublished>
+          <p
+            data-en="Computer MCP is in pre-release development. Check GitHub for release updates."
+          >
+            Computer MCP 正在进行发布前开发。请在 GitHub 上查看发布动态。
+          </p>
+        </template>
+        <template data-published>
+          <p
+            data-en="Computer MCP requires macOS 14 or later. Download the notarized Universal 2 DMG and SHA256SUMS from the latest release, then verify the checksum in the download folder:"
+          >
+            Computer MCP 需要 macOS 14 或更新。从最新版本下载已公证的 Universal 2 DMG 和
+            SHA256SUMS，在下载目录里校验：
+          </p>
+          <pre><span class="prompt" aria-hidden="true">$</span> <code>shasum -a 256 -c SHA256SUMS --ignore-missing</code><button type="button" data-copy="shasum -a 256 -c SHA256SUMS --ignore-missing" data-en="Copy">复制</button></pre>
+          <p
+            data-en="Drag Computer MCP to Applications and open it from Finder. macOS privacy grants belong to this signed App."
+          >
+            把 Computer MCP 拖入“应用程序”，从 Finder 打开。macOS 隐私授权属于这个签名 App。
+          </p>
+          <p
+            data-en="Optional: install the bundled command-line tool from Home. It creates ~/.local/bin/computer-mcp without sudo."
+          >
+            可选：在 Home 安装自带的命令行工具，它会创建 ~/.local/bin/computer-mcp，不需要 sudo。
+          </p>
+        </template>
         <a
           class="text-link"
           data-release-link
@@ -297,47 +306,6 @@
           插件把 MCP、CLI 和 Skills 打包在一起。在 App
           的插件页面选择版本安装，核对依赖和开放的工具后再启用。新安装默认停用，也不授予任何权限；外部工具需要自己安装。
         </p>
-        <pre tabindex="0"><code><span class="prompt">$</span> computer-mcp plugins search --refresh
-<span class="prompt">$</span> computer-mcp plugins list</code></pre>
-        <ul class="plugin-list">
-          <li>
-            <a href="https://github.com/computer-mcp/plugin-codex"
-              ><img src="/brand/icons/plugin-codex.svg" width="32" height="32" alt="" />Codex</a
-            >
-          </li>
-          <li>
-            <a href="https://github.com/computer-mcp/plugin-claude"
-              ><img src="/brand/icons/plugin-claude.svg" width="32" height="32" alt="" />Claude
-              Code</a
-            >
-          </li>
-          <li>
-            <a href="https://github.com/computer-mcp/plugin-cursor"
-              ><img src="/brand/icons/plugin-cursor.svg" width="32" height="32" alt="" />Cursor</a
-            >
-          </li>
-          <li>
-            <a href="https://github.com/computer-mcp/plugin-trae"
-              ><img src="/brand/icons/plugin-trae.svg" width="32" height="32" alt="" />TRAE</a
-            >
-          </li>
-          <li>
-            <a href="https://github.com/computer-mcp/plugin-computer-use"
-              ><img
-                src="/brand/icons/plugin-computer-use.svg"
-                width="32"
-                height="32"
-                alt=""
-              />Computer Use</a
-            >
-          </li>
-          <li>
-            <a href="https://github.com/computer-mcp/plugin-swift-format"
-              ><img src="/brand/icons/plugin-swift-format.svg" width="32" height="32" alt="" />Swift
-              Format</a
-            >
-          </li>
-        </ul>
       </section>
 
       <section id="verify" aria-labelledby="verify-title">

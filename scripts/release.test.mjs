@@ -110,6 +110,8 @@ test("the importer checks, updates and verifies the no-release state without cha
     main(["verify-public", "latest"], options);
     assert.deepEqual(JSON.parse(readFileSync(path)), empty);
     const before = readFileSync(path);
+    main(["update", "latest"], options);
+    assert.deepEqual(readFileSync(path), before);
     assert.throws(() =>
       main(["update", "latest"], {
         path,
@@ -132,18 +134,20 @@ test("the importer checks, updates and verifies the no-release state without cha
 test("both static pages render downloads only for a delivered release", () => {
   for (const path of ["index.html", "guide/index.html"]) {
     const html = readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
-    const count = [...html.matchAll(/data-release-link/g)].length;
-    assert.ok(count > 0);
     const empty = renderReleaseLinks(html, unpublishedRecord());
-    assert.equal(
-      [...empty.matchAll(/<span data-en="No releases yet">尚无发布版本<\/span>/g)].length,
-      count,
+    assert.match(
+      empty,
+      /href="https:\/\/github\.com\/computer-mcp\/computer-mcp\/releases"\s+data-en="Release coming soon"\s*>即将发布<\/a>/,
     );
+    assert.match(empty, /Computer MCP is in pre-release development/);
+    assert.doesNotMatch(empty, /SHA256SUMS|brew install --cask/);
     assert.doesNotMatch(empty, /data-release-link|\/releases\/latest|\/releases\/tag\//);
     const available = renderReleaseLinks(html, record);
-    assert.equal(available.split(`href="${record.release_url}"`).length - 1, count);
+    assert.ok(available.includes(`href="${record.release_url}"`));
+    assert.doesNotMatch(available, /data-release-link/);
     assert.match(available, /data-en="Download/);
-    assert.doesNotMatch(available, /No releases yet/);
+    assert.match(available, /SHA256SUMS|brew install --cask/);
+    assert.doesNotMatch(available, /Release coming soon|pre-release development/);
   }
 });
 

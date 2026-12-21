@@ -28,33 +28,18 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Set up catalog publisher Python
+      - name: Set up Python
         uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7
         with:
           python-version: "3.11"
 
-      - name: Validate catalog publisher policy
-        run: npm run catalog:check-policy
-
-      - name: Check formatting
-        run: npm run format:check
-
-      - name: Validate HTML
-        run: npm run check:html
-
-      - name: Build production site
-        run: npm run build
-
-      - name: Validate links
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: npm run check:links
-
       - name: Install browser
         run: npx playwright install --with-deps chromium
 
-      - name: Run accessibility and smoke tests
-        run: npm test
+      - name: Verify website
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: npm run check
 
   brand:
     uses: computer-mcp/.github/.github/workflows/brand-check.yml@f402911abcdfb87ef0c41a2759e8c51387b18935 # master

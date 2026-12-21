@@ -4,13 +4,17 @@ import { existsSync, readFileSync } from "node:fs";
 import { validateRecord } from "../scripts/release.mjs";
 
 const release = validateRecord(JSON.parse(readFileSync("public/release.json")));
+const releasesPage = `${release.main_repository}/releases`;
 
 test("presents the product and its primary actions in both languages", async ({ page }) => {
   await page.goto("/");
   await expect(page).toHaveTitle(/Computer MCP/);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("聊天在哪，你的电脑就在哪。");
   if (release.version === null) {
-    await expect(page.locator(".hero")).toContainText("尚无发布版本");
+    await expect(page.locator(".hero").getByRole("link", { name: "即将发布" })).toHaveAttribute(
+      "href",
+      releasesPage,
+    );
     await expect(page.locator(".hero").getByRole("link", { name: "下载 Mac 版" })).toHaveCount(0);
   } else {
     await expect(page.locator(".hero").getByRole("link", { name: "下载 Mac 版" })).toHaveAttribute(
@@ -26,7 +30,10 @@ test("presents the product and its primary actions in both languages", async ({ 
   await expect(page).toHaveTitle("Computer MCP — Wherever you chat, your computer is there.");
   const hero = page.locator(".hero");
   if (release.version === null) {
-    await expect(hero).toContainText("No releases yet");
+    await expect(hero.getByRole("link", { name: "Release coming soon" })).toHaveAttribute(
+      "href",
+      releasesPage,
+    );
     await expect(hero.getByRole("link", { name: "Download for Mac" })).toHaveCount(0);
   } else {
     await expect(hero.getByRole("link", { name: "Download for Mac" })).toHaveAttribute(
@@ -37,15 +44,21 @@ test("presents the product and its primary actions in both languages", async ({ 
   await expect(hero.getByRole("link", { name: "Setup guide" })).toHaveAttribute("href", "/guide/");
 });
 
-test("shows the plugins with their repositories", async ({ page }) => {
-  await page.goto("/");
-  await expect(page.locator("#plugins .plugin")).toHaveCount(6);
-  for (const name of ["claude", "codex", "cursor", "trae", "computer-use", "swift-format"]) {
-    await expect(
-      page.locator(`#plugins a[href="https://github.com/computer-mcp/plugin-${name}"]`),
-    ).toBeVisible();
-  }
-  await expect(page.locator("#plugins")).toContainText("Codex 高级编排仍是实验能力");
+test.describe("organization repository links", () => {
+  test.use({ javaScriptEnabled: false });
+  test("renders the catalog in HTML", async ({ page }) => {
+    await page.goto("/");
+    const links = await page
+      .locator("#repositories li a")
+      .evaluateAll((anchors) =>
+        anchors.map((anchor) => ({ name: anchor.textContent, href: anchor.getAttribute("href") })),
+      );
+    expect(links.length).toBeGreaterThan(0);
+    expect(new Set(links.map(({ name }) => name)).size).toBe(links.length);
+    for (const { name, href } of links) {
+      expect(href).toBe(`https://github.com/computer-mcp/${name}`);
+    }
+  });
 });
 
 test("keeps the chosen language across pages", async ({ page }) => {
@@ -158,7 +171,14 @@ for (const path of ["/", "/guide/"]) {
     test("renders without JavaScript", async ({ page }) => {
       await page.goto(path);
       if (release.version === null) {
-        await expect(page.getByText("尚无发布版本", { exact: true }).first()).toBeVisible();
+        const install = page
+          .locator(path === "/" ? "#get-started .steps > li" : "#install")
+          .filter({ hasText: "正在进行发布前开发" });
+        await expect(install.getByRole("link", { name: "即将发布" })).toHaveAttribute(
+          "href",
+          releasesPage,
+        );
+        await expect(page.getByText(/SHA256SUMS|brew install --cask/)).toHaveCount(0);
         await expect(
           page.locator(
             'a[href*="/releases/latest"], a[href*="/releases/tag/"], a[href*="/releases/download/"]',

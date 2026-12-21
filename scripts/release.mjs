@@ -140,7 +140,8 @@ export function main(
   args,
   { path = destination, latest = latestRecord, published = publishedRecord } = {},
 ) {
-  const previous = validateRecord(JSON.parse(readFileSync(path)));
+  const previousBytes = readFileSync(path, "utf8");
+  const previous = validateRecord(JSON.parse(previousBytes));
   if (args.length === 1 && args[0] === "check") {
     console.log(`Release record valid: ${previous.release_tag ?? "no published stable release"}`);
     return;
@@ -153,7 +154,8 @@ export function main(
   const record = args[1] === "latest" ? latest() : published(args[1]);
   checkForward(previous, record);
   if (args[0] === "update") {
-    writeFileSync(path, `${JSON.stringify(record, null, 2)}\n`);
+    const bytes = `${JSON.stringify(record, null, 2)}\n`;
+    if (bytes !== previousBytes) writeFileSync(path, bytes);
   } else if (JSON.stringify(previous) !== JSON.stringify(record)) {
     throw new Error("Website record differs from the official delivered record");
   }
