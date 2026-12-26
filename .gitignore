@@ -7,6 +7,6 @@ test-results/
 __pycache__/
 .cache/
 /.agent/*
-!/.agent/instructions/
-!/.agent/agents.yaml
-!/.agent/agents.resolved
+
+facet.local.yaml
+/.agents/.facet/
